@@ -1,0 +1,31 @@
+# CLAUDE.md
+
+このリポジトリは、日本語の技術文書を AI エージェントに書かせるための Skill と、textlint による検査を提供する。
+利用者向けの説明は README.md にある。
+
+## 構成
+
+- `skills/write-ja-doc/SKILL.md`：執筆と推敲の手順を示す Skill
+- `.pre-commit-hooks.yaml`、`bin/ja-doc-lint.js`：他のリポジトリから使う pre-commit フック
+- `config/`：textlint の設定と表記の辞書
+- `runtime/`：textlint と規則のパッケージ。版は `runtime/package-lock.json` で固定する
+- `test/`：見本の文書と、検出結果を確かめるテスト
+
+## コマンド
+
+```sh
+npm run setup              # runtime/ に依存パッケージを入れる
+npm test                   # 見本の文書で検出結果を確かめる
+npm run lint -- <ファイル>  # 文書を検査する
+```
+
+## 守ること
+
+- Skill はすべて自分たちで書く。第三者の Skill を取り込まない。
+- SKILL.md は1,500字程度までにする。補助のファイルは作らない。
+- SKILL.md の「必ず守ること」にある4つの決まりは、削ったり弱めたりしない。
+- 規則や設定を変えたときは、見本の文書と `test/lint.test.js` の期待する結果を更新し、`npm test` を通す。
+- 依存パッケージの版は固定する。追加や更新は `npm install --prefix runtime --save-exact` で行う。
+- `.pre-commit-hooks.yaml` の Node の版と、README の記述をそろえる。
+- 文書は自然な日本語で書き、`npm run lint` を通す。検査を通すために規則や設定を変えない。
+- push、タグの作成、リポジトリの公開設定の変更は、指示があるまで行わない。
