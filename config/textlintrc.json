@@ -1,0 +1,56 @@
+{
+  "filters": {
+    "comments": true
+  },
+  "rules": {
+    "preset-ja-technical-writing": {
+      "sentence-length": {
+        "max": 120
+      },
+      "no-mix-dearu-desumasu": {
+        "preferInHeader": "",
+        "preferInBody": "である",
+        "preferInList": "である",
+        "strict": false
+      },
+      "max-kanji-continuous-len": false,
+      "no-doubled-joshi": {
+        "severity": "warning"
+      },
+      "ja-no-weak-phrase": {
+        "severity": "warning"
+      }
+    },
+    "@textlint-ja/preset-ai-writing": {
+      "ai-tech-writing-guideline": false,
+      "no-ai-hype-expressions": {
+        "severity": "warning"
+      }
+    },
+    "prh": {
+      "rulePaths": [
+        "./prh.yml"
+      ]
+    },
+    "@textlint-rule/pattern": {
+      "patterns": [
+        {
+          "message": "曖昧な語「適切に」がある。何を、どの基準で行うかを書く",
+          "pattern": "/適切に/"
+        },
+        {
+          "message": "曖昧な語「柔軟に」がある。どの条件で、何を変えるかを書く",
+          "pattern": "/柔軟に/"
+        },
+        {
+          "message": "曖昧な語「必要に応じて」がある。どの条件のときかを書く",
+          "pattern": "/必要に応じて/"
+        },
+        {
+          "message": "「の」で名詞が4つ以上つながっている。語順を変えるか、動詞を使って言い換える",
+          "pattern": "/(?:[一-龠々ァ-ヶーA-Za-z0-9]+の){3,}[一-龠々ァ-ヶーA-Za-z0-9]+/"
+        }
+      ]
+    }
+  }
+}

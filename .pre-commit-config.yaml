@@ -1,0 +1,11 @@
+# このリポジトリの文書を、作業中の設定で検査する
+repos:
+  - repo: local
+    hooks:
+      - id: ja-doc-lint
+        name: 日本語文書の検査（textlint）
+        entry: node bin/ja-doc-lint.js
+        language: system
+        types: [markdown]
+        # 問題を含む見本の文書は検査しない
+        exclude: ^test/fixtures/

@@ -1,0 +1,23 @@
+# 用語の統一。表記を置き換える規則だけを書く。
+# 置き換えずに指摘だけする規則は textlintrc.json の @textlint-rule/pattern に書く。
+version: 1
+rules:
+  - expected: サーバー
+    pattern: /サーバ(?!ー)/
+  - expected: ユーザー
+    pattern: /ユーザ(?!ー)/
+  - expected: インターフェース
+    pattern:
+      - インタフェース
+      - インターフェイス
+      - インタフェイス
+  - expected: JavaScript
+    pattern: /(?<![\w.-])javascript(?![\w-])/i
+    specs:
+      - from: Javascript
+        to: JavaScript
+  - expected: GitHub
+    pattern: /(?<![\w.-])github(?![\w.-])/i
+    specs:
+      - from: Github
+        to: GitHub

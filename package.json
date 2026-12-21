@@ -1,0 +1,24 @@
+{
+  "name": "ja-doc-lint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "日本語の技術文書を textlint で検査する",
+  "license": "MIT",
+  "bin": {
+    "ja-doc-lint": "bin/ja-doc-lint.js"
+  },
+  "files": [
+    "bin/",
+    "config/",
+    "runtime/package.json",
+    "runtime/package-lock.json"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix runtime",
+    "lint": "node bin/ja-doc-lint.js",
+    "test": "node --test test/*.test.js"
+  }
+}
