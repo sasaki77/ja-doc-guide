@@ -7,5 +7,5 @@ repos:
         entry: node bin/ja-doc-lint.js
         language: system
         types: [markdown]
-        # 問題を含む見本の文書は検査しない
-        exclude: ^test/fixtures/
+        # 問題を含む見本の文書と、エージェントが出力したままの見本は検査しない
+        exclude: ^(test/fixtures/|examples/(new-doc|revise)/)
