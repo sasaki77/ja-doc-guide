@@ -19,6 +19,7 @@ ADR や設計文書を主な対象とし、手順書や README などの技術�
 | `config/prh.yml` | 表記を統一するための辞書 |
 | `runtime/` | textlint と規則のパッケージ。版を `package-lock.json` で固定する |
 | `test/` | 見本の文書と、検出結果を確かめるテスト |
+| `examples/` | Skill の有無で作った文書を比べる見本 |
 
 ## pre-commit フックを使う
 
@@ -131,6 +132,8 @@ ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 
 Skill は、仕上げに `ja-doc-lint` のフックを実行する。
 Skill を使うプロジェクトには、フックも設定しておく。
+
+Skill を使わずに作った文書と、使って作った文書の見本を `examples/` に置いた。
 
 ## 規則を追加する、調整する
 
