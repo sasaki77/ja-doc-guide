@@ -13,6 +13,7 @@ ADR や設計文書を主な対象とし、手順書や README などの技術�
 | パス | 内容 |
 | --- | --- |
 | `skills/write-ja-doc/SKILL.md` | Skill の本体 |
+| `skills/write-ja-doc/references/style.md` | Skill が読み込む、文章の書き方 |
 | `.pre-commit-hooks.yaml` | pre-commit フックの定義 |
 | `bin/ja-doc-lint.js` | 同梱の設定で textlint を実行するスクリプト |
 | `config/textlintrc.json` | textlint の規則と設定 |
