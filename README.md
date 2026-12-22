@@ -18,7 +18,7 @@ ADR や設計文書を主な対象とし、手順書や README などの技術�
 | `bin/ja-doc-lint.js` | 同梱の設定で textlint を実行するスクリプト |
 | `config/textlintrc.json` | textlint の規則と設定 |
 | `config/prh.yml` | 表記を統一するための辞書 |
-| `runtime/` | textlint と規則のパッケージ。版を `package-lock.json` で固定する |
+| `runtime/` | textlint と規則のパッケージ。バージョンを `package-lock.json` で固定する |
 | `test/` | 見本の文書と、検出結果を確かめるテスト |
 | `examples/` | Skill の有無で作った文書を比べる見本 |
 
@@ -58,8 +58,8 @@ textlint と規則のパッケージは、フックを初めて実行したと�
 このため、初回の実行では npm のレジストリへ接続できる必要がある。
 2回目からは、入れたパッケージを使う。
 
-pre-commit の通常の導入方法では、依存パッケージが使う別のパッケージの版を固定できない。
-この方式にしたのは、それらの版も `runtime/package-lock.json` のとおりに入れるためである。
+pre-commit の通常の導入方法では、依存パッケージが使う別のパッケージのバージョンを固定できない。
+この方式にしたのは、それらのバージョンも `runtime/package-lock.json` のとおりに入れるためである。
 
 ### CI で使う
 
@@ -89,7 +89,7 @@ jobs:
 
 | 規則 | 主に検出するもの |
 | --- | --- |
-| textlint-rule-preset-ja-technical-writing | 文の長さ（120字まで）、「です・ます」調の混在、ら抜き言葉、冗長な表現 |
+| textlint-rule-preset-ja-technical-writing | 文体の混在、文の長さ（120字を超える文）、読点の数、ら抜き言葉、冗長な表現 |
 | @textlint-ja/textlint-rule-preset-ai-writing | 誇張した表現、太字の多用、絵文字や `**項目**:` の形の箇条書き |
 | textlint-rule-prh | 表記の揺れ（`config/prh.yml`） |
 | @textlint-rule/textlint-rule-pattern | 曖昧な語、「の」による名詞の連続 |
@@ -98,10 +98,11 @@ jobs:
 指摘には error と warning の2種類がある。
 
 - error があると、コミットは止まる。
-- warning は、表示はするがコミットは止めない。誤検出が多い規則を warning にしている。
+- warning は、表示はするがコミットは止めない。誤検出が多い規則と、文の長さや読点の数のように目安として使う規則を warning にしている。
 
-本文と箇条書きは「である」調にそろえる。
-見出しは、どちらの調でもよい。
+文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけ error にする。
+本文と箇条書きは別々に調べるため、本文と箇条書きの文体が違っていても検出しない。
+「保存する」のような文と「です・ます」調の文が混ざっていても検出しない。
 
 ### 検査を除外する
 
@@ -121,14 +122,14 @@ Skill では、エージェントがこのコメントを書くことを禁じ�
 Claude Code は、`~/.claude/skills/` か、プロジェクトの `.claude/skills/` にある Skill を読む。
 
 個人のプロジェクトでは、このリポジトリを手元に置き、Skill のディレクトリへのシンボリックリンクを作る。
-すべてのプロジェクトで同じ版を使える。
+すべてのプロジェクトで同じバージョンを使える。
 
 ```sh
 ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 ```
 
 共同開発のプロジェクトでは、`skills/write-ja-doc` をプロジェクトの `.claude/skills/` に複製してコミットする。
-全員が同じ版を使える。
+全員が同じバージョンを使える。
 このリポジトリで Skill を更新したときは、複製し直す。
 
 Skill は、仕上げに `ja-doc-lint` のフックを実行する。
@@ -143,10 +144,10 @@ Skill を使わずに作った文書と、使って作った文書の見本を `
 2. `test/fixtures/` の見本の文書と、`test/lint.test.js` の期待する結果を更新する。
 3. `npm test` を実行する。
 
-規則のパッケージを追加するときや版を上げるときは、`runtime/` で npm を実行する。
+規則のパッケージを追加するときやバージョンを上げるときは、`runtime/` で npm を実行する。
 
 ```sh
-npm install --prefix runtime --save-exact <パッケージ>@<版>
+npm install --prefix runtime --save-exact <パッケージ>@<バージョン>
 ```
 
 ## 開発

@@ -5,12 +5,17 @@
   "rules": {
     "preset-ja-technical-writing": {
       "sentence-length": {
-        "max": 120
+        "max": 120,
+        "severity": "warning"
+      },
+      "max-ten": {
+        "max": 3,
+        "severity": "warning"
       },
       "no-mix-dearu-desumasu": {
         "preferInHeader": "",
-        "preferInBody": "である",
-        "preferInList": "である",
+        "preferInBody": "",
+        "preferInList": "",
         "strict": false
       },
       "max-kanji-continuous-len": false,

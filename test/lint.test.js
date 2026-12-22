@@ -33,12 +33,17 @@ test("問題のない文書ではエラーが出ない", () => {
   ]));
 });
 
+test("「です・ます」調でそろえた文書では指摘が出ない", () => {
+  const { status, messages } = lint("ok-desumasu.md");
+  assert.equal(status, 0);
+  assert.deepEqual(messages, []);
+});
+
 test("問題を含む文書では、意図した問題をすべて検出する", () => {
   const { status, messages } = lint("ng.md");
   assert.equal(status, 1);
   assert.deepEqual(sort(messages), sort([
     [3, "@textlint-rule/pattern", "error"], // 柔軟に
-    [3, "ja-technical-writing/no-mix-dearu-desumasu", "error"], // しています
     [4, "@textlint-rule/pattern", "error"], // 必要に応じて
     [4, "@textlint-rule/pattern", "error"], // 適切に
     [4, "ja-technical-writing/ja-no-redundant-expression", "error"], // することができる
@@ -47,12 +52,12 @@ test("問題を含む文書では、意図した問題をすべて検出する",
     [6, "prh", "error"], // サーバ
     [7, "ja-technical-writing/no-doubled-joshi", "warning"], // 私は〜手順は
     [8, "ja-technical-writing/no-dropping-the-ra", "error"], // 見れる
-    [9, "ja-technical-writing/sentence-length", "error"], // 132字
+    [9, "ja-technical-writing/sentence-length", "warning"], // 132字
     [9, "@textlint-ja/ai-writing/no-ai-hype-expressions", "warning"], // 大幅に
-    [9, "ja-technical-writing/max-ten", "error"], // 読点が多い
+    [9, "ja-technical-writing/max-ten", "warning"], // 読点が多い
     [10, "ja-technical-writing/ja-no-weak-phrase", "warning"], // かもしれない
     [12, "ja-technical-writing/no-doubled-conjunction", "error"], // しかし、の連続
-    [13, "ja-technical-writing/no-mix-dearu-desumasu", "error"], // です
+    [12, "ja-technical-writing/no-mix-dearu-desumasu", "error"], // 少ないほうの「である」調
     [13, "ja-technical-writing/no-exclamation-question-mark", "error"], // ！
     [15, "@textlint-ja/ai-writing/no-ai-list-formatting", "error"], // **注意**:
     [15, "@textlint-ja/ai-writing/no-ai-emphasis-patterns", "error"], // **注意**
