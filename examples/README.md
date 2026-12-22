@@ -26,7 +26,7 @@ Skill を直したときに、同じ条件で作り直して比べるための�
 ## 作った条件
 
 - 日付：2026-12-21
-- Skill の版：コミット e1e555a の `skills/write-ja-doc/SKILL.md`
+- Skill のバージョン：コミット e1e555a の `skills/write-ja-doc/SKILL.md`
 - 実行の方法：Claude Code のサブエージェントを、Skill ごとに新しく起動した。
   会話の履歴は引き継いでいない。
 - Skill の読ませ方：Skill の仕組みで読み込ませたのではない。
