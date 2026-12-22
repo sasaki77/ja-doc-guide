@@ -17,7 +17,7 @@ ADR や設計文書を主な対象とし、手順書や README などの技術�
 | `.pre-commit-hooks.yaml` | pre-commit フックの定義 |
 | `bin/ja-doc-lint.js` | 同梱の設定で textlint を実行するスクリプト |
 | `config/textlintrc.json` | textlint の規則と設定 |
-| `config/prh.yml` | 表記を統一するための辞書 |
+| `config/prh.yml` | 表記と、漢字と仮名の使い分けを統一するための辞書 |
 | `runtime/` | textlint と規則のパッケージ。バージョンを `package-lock.json` で固定する |
 | `test/` | 見本の文書と、検出結果を確かめるテスト |
 | `examples/` | Skill の有無で作った文書を比べる見本 |
@@ -91,7 +91,7 @@ jobs:
 | --- | --- |
 | textlint-rule-preset-ja-technical-writing | 文体の混在、文の長さ（120字を超える文）、読点の数、ら抜き言葉、冗長な表現 |
 | @textlint-ja/textlint-rule-preset-ai-writing | 誇張した表現、太字の多用、絵文字や `**項目**:` の形の箇条書き |
-| textlint-rule-prh | 表記の揺れ（`config/prh.yml`） |
+| textlint-rule-prh | 表記の揺れ、仮名で書く語の漢字（`config/prh.yml`） |
 | @textlint-rule/textlint-rule-pattern | 曖昧な語、「の」による名詞の連続 |
 | textlint-filter-rule-comments | コメントによる検査の除外 |
 

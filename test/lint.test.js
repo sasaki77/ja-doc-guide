@@ -63,5 +63,9 @@ test("問題を含む文書では、意図した問題をすべて検出する",
     [15, "@textlint-ja/ai-writing/no-ai-emphasis-patterns", "error"], // **注意**
     [16, "@textlint-ja/ai-writing/no-ai-list-formatting", "error"], // 絵文字
     [16, "@textlint-ja/ai-writing/no-ai-hype-expressions", "warning"], // 次世代の
+    [18, "prh", "error"], // 但し
+    [18, "prh", "error"], // 出来ない
+    [19, "prh", "error"], // 確認して下さい
+    [20, "prh", "error"], // 承認して頂く
   ]));
 });
