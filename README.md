@@ -10,6 +10,9 @@ ADR や設計文書を主な対象とし、手順書や README などの技術�
 
 ## 構成
 
+次の表に、主なファイルとディレクトリの内容を示す。
+他のプロジェクトから使うのは、`skills/` の Skill と、`.pre-commit-hooks.yaml` で定義したフックである。
+
 | パス | 内容 |
 | --- | --- |
 | `skills/write-ja-doc/SKILL.md` | Skill の本体 |
@@ -59,7 +62,7 @@ textlint と規則のパッケージは、フックを初めて実行したと�
 2回目からは、入れたパッケージを使う。
 
 pre-commit の通常の導入方法では、依存パッケージが使う別のパッケージのバージョンを固定できない。
-この方式にしたのは、それらのバージョンも `runtime/package-lock.json` のとおりに入れるためである。
+フックの実行時に `npm ci` で入れるのは、それらのバージョンも `runtime/package-lock.json` のとおりにそろえるためである。
 
 ### CI で使う
 
@@ -85,7 +88,8 @@ jobs:
 
 ## 検査の内容
 
-次の規則を使う。設定は `config/textlintrc.json` にある。
+次の表に、検査に使う規則と、それぞれが主に検出するものを示す。
+設定は `config/textlintrc.json` にある。
 
 | 規則 | 主に検出するもの |
 | --- | --- |
@@ -93,12 +97,13 @@ jobs:
 | @textlint-ja/textlint-rule-preset-ai-writing | 誇張した表現、太字の多用、絵文字や `**項目**:` の形の箇条書き |
 | textlint-rule-prh | 表記の揺れ、仮名で書く語の漢字（`config/prh.yml`） |
 | @textlint-rule/textlint-rule-pattern | 曖昧な語、「の」による名詞の連続 |
-| textlint-filter-rule-comments | コメントによる検査の除外 |
+
+このほかに textlint-filter-rule-comments を使い、コメントで検査を除外できるようにしている。
 
 指摘には error と warning の2種類がある。
 
 - error があると、コミットは止まる。
-- warning は、表示はするがコミットは止めない。誤検出が多い規則と、文の長さや読点の数のように目安として使う規則を warning にしている。
+- warning は表示するだけで、コミットは止めない。誤検出が多い規則と、文の長さや読点の数のように目安として使う規則を warning にしている。
 
 文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけ error にする。
 本文と箇条書きは別々に調べるため、本文と箇条書きの文体が違っていても検出しない。
@@ -107,6 +112,7 @@ jobs:
 ### 検査を除外する
 
 引用や固有名詞など、直すべきでない箇所はコメントで除外できる。
+次の例では、製品名に含まれる感嘆符を検査から除外している。
 
 ```markdown
 <!-- textlint-disable ja-technical-writing/no-exclamation-question-mark -->
@@ -122,17 +128,18 @@ Skill では、エージェントがこのコメントを書くことを禁じ�
 Claude Code は、`~/.claude/skills/` か、プロジェクトの `.claude/skills/` にある Skill を読む。
 
 個人のプロジェクトでは、このリポジトリを手元に置き、Skill のディレクトリへのシンボリックリンクを作る。
-すべてのプロジェクトで同じバージョンを使える。
+こうすると、すべてのプロジェクトで同じバージョンを使える。
+次のコマンドは、このリポジトリのルートで実行する。
 
 ```sh
 ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 ```
 
 共同開発のプロジェクトでは、`skills/write-ja-doc` をプロジェクトの `.claude/skills/` に複製してコミットする。
-全員が同じバージョンを使える。
+こうすると、全員が同じバージョンを使える。
 このリポジトリで Skill を更新したときは、複製し直す。
 
-Skill は、仕上げに `ja-doc-lint` のフックを実行する。
+Skill は仕上げに `ja-doc-lint` のフックを実行する。
 Skill を使うプロジェクトには、フックも設定しておく。
 
 Skill を使わずに作った文書と、使って作った文書の見本を `examples/` に置いた。
@@ -153,6 +160,7 @@ npm install --prefix runtime --save-exact <パッケージ>@<バージョン>
 ## 開発
 
 このリポジトリの開発には Node 22.12 以上が必要である。
+次のコマンドで、準備とテストをし、文書を検査する。
 
 ```sh
 npm run setup   # runtime/ に依存パッケージを入れる
