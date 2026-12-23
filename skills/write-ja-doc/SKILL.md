@@ -19,8 +19,11 @@ description: 日本語の文書やスライドを書くときや推敲すると�
 
 1. 文書の目的と読者を確かめる。分からなければ質問する。
 2. 書く前、直す前に次のファイルを全部読み、その書き方に従う。
-   - どの文書でも：[style.md](references/style.md)と[formats.md](references/formats.md)
-   - 技術文書のとき：[technical.md](references/technical.md)も
+   - どの文書でも：
+     - [content.md](references/content.md)：内容と構成
+     - [style.md](references/style.md)：文と表記
+     - [formats.md](references/formats.md)：ファイル形式ごとの書き方
+   - 技術文書のとき：[technical.md](references/technical.md)も読む
 3. 推敲したときは、直す前と後で意味が変わっていないかを1文ずつ確かめる。
 4. Markdownの文書は、仕上げにtextlintを実行する。ほかの形式では実行せず、検査していないことを報告する。
 
