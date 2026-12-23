@@ -10,6 +10,7 @@
   "files": [
     "bin/",
     "config/",
+    "rules/",
     "runtime/package.json",
     "runtime/package-lock.json"
   ],

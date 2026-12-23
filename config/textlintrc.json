@@ -44,6 +44,9 @@
         "./prh.yml"
       ]
     },
+    "short-subsection": {
+      "severity": "warning"
+    },
     "@textlint-rule/pattern": {
       "patterns": [
         {

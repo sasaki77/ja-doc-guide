@@ -22,6 +22,7 @@ ADRや設計文書を主な対象とし、手順書やREADMEなどの技術文�
 | `.pre-commit-hooks.yaml` | pre-commitフックの定義 |
 | `bin/ja-doc-lint.js` | 同梱の設定でtextlintを実行するスクリプト |
 | `config/textlintrc.json` | textlintの規則と設定 |
+| `rules/` | 自作したtextlintの規則 |
 | `config/prh.yml` | 表記と、漢字と仮名の使い分けを統一するための辞書 |
 | `runtime/` | textlintと規則のパッケージ。バージョンを`package-lock.json`で固定する |
 | `test/` | 見本の文書と、検出結果を確かめるテスト |
@@ -101,13 +102,14 @@ jobs:
 | textlint-rule-ja-space-around-code | 文中のコードの前後に入れた空白 |
 | textlint-rule-prh | 表記の揺れ、仮名で書く語の漢字（`config/prh.yml`） |
 | @textlint-rule/textlint-rule-pattern | 曖昧な語、「の」による名詞の連続 |
+| textlint-rule-short-subsection（`rules/`にある自作の規則） | 1、2文の文章だけの節に付いた小見出し（`###`以下） |
 
 このほかにtextlint-filter-rule-commentsを使い、コメントで検査を除外できるようにしている。
 
 指摘にはerrorとwarningの2種類がある。
 
 - errorがあると、コミットは止まる。
-- warningは表示するだけで、コミットは止めない。誤検出が多い規則と、文の長さや読点の数のように目安として使う規則をwarningにしている。
+- warningは表示するだけで、コミットは止めない。誤検出が多い規則と、文の長さや読点の数、短い節の小見出しのように目安として使う規則をwarningにしている。
 
 文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけerrorにする。
 本文と箇条書きは別々に調べるため、本文と箇条書きの文体が違っていても検出しない。
