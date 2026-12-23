@@ -17,9 +17,11 @@ description: 日本語の技術文書（ADR、設計文書、手順書、README�
 ## 手順
 
 1. 文書の目的と読者を確かめる。分からなければ質問する。
-2. 書く前、直す前に[references/style.md](references/style.md)を全部読み、その書き方に従って書く、または直す。
+2. 書く前、直す前に次のファイルを全部読み、その書き方に従う。
+   - どの文書でも：[style.md](references/style.md)と[formats.md](references/formats.md)
+   - 技術文書のとき：[technical.md](references/technical.md)も
 3. 推敲したときは、直す前と後で意味が変わっていないかを1文ずつ確かめる。
-4. 仕上げにtextlintを実行する。
+4. Markdownの文書は、仕上げにtextlintを実行する。ほかの形式では実行せず、検査していないことを報告する。
 
    ```sh
    pre-commit run ja-doc-lint --files <ファイル>

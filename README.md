@@ -16,7 +16,9 @@ ADRや設計文書を主な対象とし、手順書やREADMEなどの技術文�
 | パス | 内容 |
 | --- | --- |
 | `skills/write-ja-doc/SKILL.md` | Skillの本体 |
-| `skills/write-ja-doc/references/style.md` | Skillが読み込む、文章の書き方 |
+| `skills/write-ja-doc/references/style.md` | どの文書にも使う、文章の書き方 |
+| `skills/write-ja-doc/references/technical.md` | 技術文書の書き方 |
+| `skills/write-ja-doc/references/formats.md` | Markdown、HTML、スライドの、形式ごとの書き方 |
 | `.pre-commit-hooks.yaml` | pre-commitフックの定義 |
 | `bin/ja-doc-lint.js` | 同梱の設定でtextlintを実行するスクリプト |
 | `config/textlintrc.json` | textlintの規則と設定 |
@@ -141,7 +143,7 @@ ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 こうすると、全員が同じバージョンを使える。
 このリポジトリでSkillを更新したときは、複製し直す。
 
-Skillは仕上げに`ja-doc-lint`のフックを実行する。
+SkillはMarkdownの文書の仕上げに、`ja-doc-lint`のフックを実行する。
 Skillを使うプロジェクトには、フックも設定しておく。
 
 Skillを使わずに作った文書と、使って作った文書の見本を`examples/`に置いた。
