@@ -1,0 +1,8 @@
+{
+  "name": "textlint-rule-short-subsection",
+  "version": "0.0.0",
+  "private": true,
+  "description": "1、2文の文章だけの節に付いた小見出しを検出するtextlintの規則",
+  "license": "MIT",
+  "main": "index.js"
+}

@@ -12,6 +12,7 @@
   - `formats.md`：ファイル形式ごとの書き方
 - `.pre-commit-hooks.yaml`、`bin/ja-doc-lint.js`：他のリポジトリから使うpre-commitフック
 - `config/`：textlintの設定と表記の辞書
+- `rules/`：自作したtextlintの規則
 - `runtime/`：textlintと規則のパッケージ。バージョンは`runtime/package-lock.json`で固定する
 - `test/`：見本の文書と、検出結果を確かめるテスト
 - `examples/`：Skillの有無で作った文書を比べる見本

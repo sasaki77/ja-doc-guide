@@ -39,6 +39,15 @@ test("「です・ます」調でそろえた文書では指摘が出ない", ()
   assert.deepEqual(messages, []);
 });
 
+test("1、2文だけの節に付いた小見出しを検出する", () => {
+  const { status, messages } = lint("short-subsection.md");
+  assert.equal(status, 0);
+  assert.deepEqual(sort(messages), sort([
+    [9, "short-subsection", "warning"], // 1文
+    [13, "short-subsection", "warning"], // 段落を分けた2文
+  ]));
+});
+
 test("問題を含む文書では、意図した問題をすべて検出する", () => {
   const { status, messages } = lint("ng.md");
   assert.equal(status, 1);
