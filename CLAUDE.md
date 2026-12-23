@@ -26,6 +26,9 @@ npm run lint -- <ファイル>  # 文書を検査する
 - SKILL.md は1,500字程度までにする。補助のファイルは `references/style.md` だけにする。
 - 必ず守る決まりと手順は SKILL.md に、文章の書き方は `references/style.md` に書く。同じ内容を両方に書かない。
 - SKILL.md の「必ず守ること」にある4つの決まりは、削ったり弱めたりしない。
+- `style.md` を直したときは、関係する用途の文書を1回だけ作り、直したかった点を読んで確かめる。直っていないときだけ、もう1回作る。
+- 見本（`examples/`）は、タグを付けるときだけ作り直す。Skill のあり・なしで1回ずつ作る。
+- 採点役による採点は、指示があるときだけ行う。
 - 規則や設定を変えたときは、見本の文書と `test/lint.test.js` の期待する結果を更新し、`npm test` を通す。
 - 依存パッケージのバージョンは固定する。追加や更新は `npm install --prefix runtime --save-exact` で行う。
 - `.pre-commit-hooks.yaml` の Node のバージョンと、README の記述をそろえる。
