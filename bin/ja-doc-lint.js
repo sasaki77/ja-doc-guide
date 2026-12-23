@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// 同梱した設定と規則で textlint を実行する。引数はそのまま textlint に渡す。
+// 同梱した設定と規則でtextlintを実行する。引数はそのままtextlintに渡す。
 //
-// 依存パッケージは runtime/ に置き、runtime/package-lock.json で版を固定する。
-// pre-commit は依存の依存の版を固定できない方法でパッケージを導入するため、
-// 依存は初回の実行時に npm ci で入れる。
+// 依存パッケージはruntime/に置き、runtime/package-lock.jsonで版を固定する。
+// pre-commitは依存の依存の版を固定できない方法でパッケージを導入するため、
+// 依存は初回の実行時にnpm ciで入れる。
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
@@ -34,7 +34,7 @@ function sleep(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
-// pre-commit はファイルを分けて複数のプロセスで同時に実行することがある。
+// pre-commitはファイルを分けて複数のプロセスで同時に実行することがある。
 // 導入は1つのプロセスだけが行い、ほかのプロセスは終わるのを待つ。
 function acquireLock() {
   const start = Date.now();
@@ -78,7 +78,7 @@ function ensureRuntime() {
       { stdio: ["ignore", process.stderr, process.stderr], shell: win },
     );
     if (r.error || r.status !== 0) {
-      throw new Error(`npm ci が失敗した: ${r.error ? r.error.message : `終了コード ${r.status}`}`);
+      throw new Error(`npm ciが失敗した: ${r.error ? r.error.message : `終了コード ${r.status}`}`);
     }
     fs.writeFileSync(markerFile, hash);
   } finally {
