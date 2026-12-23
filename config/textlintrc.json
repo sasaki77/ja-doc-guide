@@ -32,6 +32,13 @@
         "severity": "warning"
       }
     },
+    "ja-space-between-half-and-full-width": {
+      "space": "never"
+    },
+    "ja-space-around-code": {
+      "before": false,
+      "after": false
+    },
     "prh": {
       "rulePaths": [
         "./prh.yml"

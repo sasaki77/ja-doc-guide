@@ -1,11 +1,11 @@
 # ログ収集エージェントの導入手順
 
-この文書は、ログ収集エージェントを Linux サーバーに導入する手順を説明する。
+この文書は、ログ収集エージェントをLinuxサーバーに導入する手順を説明する。
 対象の読者は、サーバーの運用担当者である。
 
 ## 前提条件
 
-- OS は Ubuntu 24.04 である
+- OSはUbuntu 24.04である
 - 管理者権限で操作できる
 - 外部ネットワークへの接続が許可されている
 
@@ -30,7 +30,7 @@ sudo apt-get install log-agent
 sudo systemctl enable --now log-agent
 ```
 
-設定ファイル `/etc/log-agent/config.yaml` の `endpoint` に、収集サーバーの URL を書く。
+設定ファイル`/etc/log-agent/config.yaml`の`endpoint`に、収集サーバーのURLを書く。
 起動に失敗すると、エージェントは「設定を読み込めません」と出力して終了する。
 
 | 項目 | 既定値 | 説明 |
@@ -42,4 +42,4 @@ sudo systemctl enable --now log-agent
 
 送信先を変更したときは、エージェントの再起動が必要である。
 ネットワークが不安定な環境では、ログの到着が遅れる場合がある。
-詳しくは [設定項目の一覧](https://example.com/docs/config.html) を参照する。
+詳しくは[設定項目の一覧](https://example.com/docs/config.html)を参照する。

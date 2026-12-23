@@ -26,7 +26,7 @@ const sort = (rows) => [...rows].sort((a, b) => a[0] - b[0] || a[1].localeCompar
 test("問題のない文書ではエラーが出ない", () => {
   const { status, messages } = lint("ok.md");
   assert.equal(status, 0);
-  // 既知の誤検出。warning なのでコミットは止まらない。
+  // 既知の誤検出。warningなのでコミットは止まらない。
   assert.deepEqual(sort(messages), sort([
     [20, "@textlint-ja/ai-writing/no-ai-hype-expressions", "warning"], // 完全に停止する
     [44, "ja-technical-writing/no-doubled-joshi", "warning"], // 到着が遅れる場合がある
@@ -67,5 +67,9 @@ test("問題を含む文書では、意図した問題をすべて検出する",
     [18, "prh", "error"], // 出来ない
     [19, "prh", "error"], // 確認して下さい
     [20, "prh", "error"], // 承認して頂く
+    [21, "ja-space-between-half-and-full-width", "error"], // は Linux
+    [21, "ja-space-between-half-and-full-width", "error"], // Linux で
+    [22, "ja-space-around-code", "error"], // は `config.yaml`
+    [22, "ja-space-around-code", "error"], // `config.yaml` に
   ]));
 });

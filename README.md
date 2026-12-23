@@ -1,34 +1,34 @@
 # ja-doc-guide
 
-日本語の技術文書を AI エージェントに書かせるための共通リポジトリである。
-ADR や設計文書を主な対象とし、手順書や README などの技術文書全般にも使える。
+日本語の技術文書をAIエージェントに書かせるための共通リポジトリである。
+ADRや設計文書を主な対象とし、手順書やREADMEなどの技術文書全般にも使える。
 
 次の2つを提供する。
 
 - Skill `write-ja-doc`：執筆と推敲の手順をエージェントに示す
-- pre-commit フック `ja-doc-lint`：Markdown の文書を textlint で検査する
+- pre-commitフック`ja-doc-lint`：Markdownの文書をtextlintで検査する
 
 ## 構成
 
 次の表に、主なファイルとディレクトリの内容を示す。
-他のプロジェクトから使うのは、`skills/` の Skill と、`.pre-commit-hooks.yaml` で定義したフックである。
+他のプロジェクトから使うのは、`skills/`のSkillと、`.pre-commit-hooks.yaml`で定義したフックである。
 
 | パス | 内容 |
 | --- | --- |
-| `skills/write-ja-doc/SKILL.md` | Skill の本体 |
-| `skills/write-ja-doc/references/style.md` | Skill が読み込む、文章の書き方 |
-| `.pre-commit-hooks.yaml` | pre-commit フックの定義 |
-| `bin/ja-doc-lint.js` | 同梱の設定で textlint を実行するスクリプト |
-| `config/textlintrc.json` | textlint の規則と設定 |
+| `skills/write-ja-doc/SKILL.md` | Skillの本体 |
+| `skills/write-ja-doc/references/style.md` | Skillが読み込む、文章の書き方 |
+| `.pre-commit-hooks.yaml` | pre-commitフックの定義 |
+| `bin/ja-doc-lint.js` | 同梱の設定でtextlintを実行するスクリプト |
+| `config/textlintrc.json` | textlintの規則と設定 |
 | `config/prh.yml` | 表記と、漢字と仮名の使い分けを統一するための辞書 |
-| `runtime/` | textlint と規則のパッケージ。バージョンを `package-lock.json` で固定する |
+| `runtime/` | textlintと規則のパッケージ。バージョンを`package-lock.json`で固定する |
 | `test/` | 見本の文書と、検出結果を確かめるテスト |
-| `examples/` | Skill の有無で作った文書を比べる見本 |
+| `examples/` | Skillの有無で作った文書を比べる見本 |
 
-## pre-commit フックを使う
+## pre-commitフックを使う
 
-各プロジェクトの `.pre-commit-config.yaml` に次のように書く。
-`rev` には、このリポジトリのタグかコミットのハッシュを書く。
+各プロジェクトの`.pre-commit-config.yaml`に次のように書く。
+`rev`には、このリポジトリのタグかコミットのハッシュを書く。
 
 ```yaml
 repos:
@@ -38,17 +38,17 @@ repos:
       - id: ja-doc-lint
 ```
 
-各プロジェクトには Node を入れなくてよい。
-pre-commit が Node 26.15.1 を取得し、フック専用の環境に入れる。
-必要なものは Python と pre-commit だけである。
+各プロジェクトにはNodeを入れなくてよい。
+pre-commitがNode 26.15.1を取得し、フック専用の環境に入れる。
+必要なものはPythonとpre-commitだけである。
 
 ```sh
 pip install pre-commit
 pre-commit install
 ```
 
-対象は Markdown のファイルである。
-一部のファイルを除くときは、`exclude` を使う。
+対象はMarkdownのファイルである。
+一部のファイルを除くときは、`exclude`を使う。
 
 ```yaml
       - id: ja-doc-lint
@@ -57,17 +57,17 @@ pre-commit install
 
 ### 初回の実行
 
-textlint と規則のパッケージは、フックを初めて実行したときに `npm ci` で入れる。
-このため、初回の実行では npm のレジストリへ接続できる必要がある。
+textlintと規則のパッケージは、フックを初めて実行したときに`npm ci`で入れる。
+このため、初回の実行ではnpmのレジストリへ接続できる必要がある。
 2回目からは、入れたパッケージを使う。
 
-pre-commit の通常の導入方法では、依存パッケージが使う別のパッケージのバージョンを固定できない。
-フックの実行時に `npm ci` で入れるのは、それらのバージョンも `runtime/package-lock.json` のとおりにそろえるためである。
+pre-commitの通常の導入方法では、依存パッケージが使う別のパッケージのバージョンを固定できない。
+フックの実行時に`npm ci`で入れるのは、それらのバージョンも`runtime/package-lock.json`のとおりにそろえるためである。
 
-### CI で使う
+### CIで使う
 
-GitHub Actions では、次のように実行する。
-pre-commit の環境をキャッシュすると、2回目からは Node とパッケージの取得を省ける。
+GitHub Actionsでは、次のように実行する。
+pre-commitの環境をキャッシュすると、2回目からはNodeとパッケージの取得を省ける。
 
 ```yaml
 jobs:
@@ -89,23 +89,25 @@ jobs:
 ## 検査の内容
 
 次の表に、検査に使う規則と、それぞれが主に検出するものを示す。
-設定は `config/textlintrc.json` にある。
+設定は`config/textlintrc.json`にある。
 
 | 規則 | 主に検出するもの |
 | --- | --- |
 | textlint-rule-preset-ja-technical-writing | 文体の混在、文の長さ（120字を超える文）、読点の数、ら抜き言葉、冗長な表現 |
-| @textlint-ja/textlint-rule-preset-ai-writing | 誇張した表現、太字の多用、絵文字や `**項目**:` の形の箇条書き |
+| @textlint-ja/textlint-rule-preset-ai-writing | 誇張した表現、太字の多用、絵文字や`**項目**:`の形の箇条書き |
+| textlint-rule-ja-space-between-half-and-full-width | 日本語と半角英数字の間に入れた空白 |
+| textlint-rule-ja-space-around-code | 文中のコードの前後に入れた空白 |
 | textlint-rule-prh | 表記の揺れ、仮名で書く語の漢字（`config/prh.yml`） |
 | @textlint-rule/textlint-rule-pattern | 曖昧な語、「の」による名詞の連続 |
 
-このほかに textlint-filter-rule-comments を使い、コメントで検査を除外できるようにしている。
+このほかにtextlint-filter-rule-commentsを使い、コメントで検査を除外できるようにしている。
 
-指摘には error と warning の2種類がある。
+指摘にはerrorとwarningの2種類がある。
 
-- error があると、コミットは止まる。
-- warning は表示するだけで、コミットは止めない。誤検出が多い規則と、文の長さや読点の数のように目安として使う規則を warning にしている。
+- errorがあると、コミットは止まる。
+- warningは表示するだけで、コミットは止めない。誤検出が多い規則と、文の長さや読点の数のように目安として使う規則をwarningにしている。
 
-文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけ error にする。
+文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけerrorにする。
 本文と箇条書きは別々に調べるため、本文と箇条書きの文体が違っていても検出しない。
 「保存する」のような文と「です・ます」調の文が混ざっていても検出しない。
 
@@ -120,14 +122,14 @@ jobs:
 <!-- textlint-enable ja-technical-writing/no-exclamation-question-mark -->
 ```
 
-Skill では、エージェントがこのコメントを書くことを禁じている。
+Skillでは、エージェントがこのコメントを書くことを禁じている。
 除外するかどうかは人が判断する。
 
-## Skill を使う
+## Skillを使う
 
-Claude Code は、`~/.claude/skills/` か、プロジェクトの `.claude/skills/` にある Skill を読む。
+Claude Codeは、`~/.claude/skills/`か、プロジェクトの`.claude/skills/`にあるSkillを読む。
 
-個人のプロジェクトでは、このリポジトリを手元に置き、Skill のディレクトリへのシンボリックリンクを作る。
+個人のプロジェクトでは、このリポジトリを手元に置き、Skillのディレクトリへのシンボリックリンクを作る。
 こうすると、すべてのプロジェクトで同じバージョンを使える。
 次のコマンドは、このリポジトリのルートで実行する。
 
@@ -135,23 +137,23 @@ Claude Code は、`~/.claude/skills/` か、プロジェクトの `.claude/skill
 ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 ```
 
-共同開発のプロジェクトでは、`skills/write-ja-doc` をプロジェクトの `.claude/skills/` に複製してコミットする。
+共同開発のプロジェクトでは、`skills/write-ja-doc`をプロジェクトの`.claude/skills/`に複製してコミットする。
 こうすると、全員が同じバージョンを使える。
-このリポジトリで Skill を更新したときは、複製し直す。
+このリポジトリでSkillを更新したときは、複製し直す。
 
-Skill は仕上げに `ja-doc-lint` のフックを実行する。
-Skill を使うプロジェクトには、フックも設定しておく。
+Skillは仕上げに`ja-doc-lint`のフックを実行する。
+Skillを使うプロジェクトには、フックも設定しておく。
 
-Skill を使わずに作った文書と、使って作った文書の見本を `examples/` に置いた。
+Skillを使わずに作った文書と、使って作った文書の見本を`examples/`に置いた。
 
 ## 規則を追加する、調整する
 
-1. `config/textlintrc.json` か `config/prh.yml` を変更する。
-   置き換える規則は `prh.yml` に、指摘だけする規則は `textlintrc.json` の `@textlint-rule/pattern` に書く。
-2. `test/fixtures/` の見本の文書と、`test/lint.test.js` の期待する結果を更新する。
-3. `npm test` を実行する。
+1. `config/textlintrc.json`か`config/prh.yml`を変更する。
+   置き換える規則は`prh.yml`に、指摘だけする規則は`textlintrc.json`の`@textlint-rule/pattern`に書く。
+2. `test/fixtures/`の見本の文書と、`test/lint.test.js`の期待する結果を更新する。
+3. `npm test`を実行する。
 
-規則のパッケージを追加するときやバージョンを上げるときは、`runtime/` で npm を実行する。
+規則のパッケージを追加するときやバージョンを上げるときは、`runtime/`でnpmを実行する。
 
 ```sh
 npm install --prefix runtime --save-exact <パッケージ>@<バージョン>
@@ -159,21 +161,21 @@ npm install --prefix runtime --save-exact <パッケージ>@<バージョン>
 
 ## 開発
 
-このリポジトリの開発には Node 22.12 以上が必要である。
+このリポジトリの開発にはNode 22.12以上が必要である。
 次のコマンドで、準備とテストをし、文書を検査する。
 
 ```sh
-npm run setup   # runtime/ に依存パッケージを入れる
+npm run setup   # runtime/に依存パッケージを入れる
 npm test        # 見本の文書で検出結果を確かめる
 npm run lint -- README.md
 ```
 
 ## 制約
 
-- Windows では動作を確かめていない。
-- textlint 16.1.4 は、依存する glob と minimatch について中程度の脆弱性の警告を受けている。
+- Windowsでは動作を確かめていない。
+- textlint 16.1.4は、依存するglobとminimatchについて中程度の脆弱性の警告を受けている。
   どちらもファイル名のパターンを展開する処理に関するものである。
-  pre-commit は、パターンではなくファイル名をそのまま渡す。
+  pre-commitは、パターンではなくファイル名をそのまま渡す。
 
 ## ライセンス
 

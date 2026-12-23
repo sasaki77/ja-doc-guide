@@ -1,6 +1,6 @@
 - id: ja-doc-lint
   name: 日本語文書の検査（textlint）
-  description: 日本語の技術文書を textlint で検査する
+  description: 日本語の技術文書をtextlintで検査する
   entry: ja-doc-lint
   language: node
   language_version: 26.15.1

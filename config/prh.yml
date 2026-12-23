@@ -1,5 +1,5 @@
 # 用語と、漢字と仮名の使い分けの統一。表記を置き換える規則だけを書く。
-# 置き換えずに指摘だけする規則は textlintrc.json の @textlint-rule/pattern に書く。
+# 置き換えずに指摘だけする規則はtextlintrc.jsonの@textlint-rule/patternに書く。
 version: 1
 rules:
   - expected: サーバー
