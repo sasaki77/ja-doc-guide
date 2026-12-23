@@ -7,7 +7,7 @@
 
 - `skills/write-ja-doc/SKILL.md`：執筆と推敲の手順を示すSkill
 - `skills/write-ja-doc/references/`：Skillが読み込む、文章の書き方
-  - `content.md`：どの文書にも使う、内容と構成の書き方
+  - `content.md`：新しく書くときと、構成も直すときに使う、内容と構成の書き方
   - `style.md`：どの文書にも使う、文と表記の書き方
   - `technical.md`：技術文書の書き方
   - `formats.md`：ファイル形式ごとの書き方
