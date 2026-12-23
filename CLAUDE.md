@@ -6,7 +6,10 @@
 ## 構成
 
 - `skills/write-ja-doc/SKILL.md`：執筆と推敲の手順を示すSkill
-- `skills/write-ja-doc/references/style.md`：Skillが読み込む、文章の書き方
+- `skills/write-ja-doc/references/`：Skillが読み込む、文章の書き方
+  - `style.md`：どの文書にも使う書き方
+  - `technical.md`：技術文書の書き方
+  - `formats.md`：ファイル形式ごとの書き方
 - `.pre-commit-hooks.yaml`、`bin/ja-doc-lint.js`：他のリポジトリから使うpre-commitフック
 - `config/`：textlintの設定と表記の辞書
 - `runtime/`：textlintと規則のパッケージ。バージョンは`runtime/package-lock.json`で固定する
@@ -28,13 +31,15 @@ npm run lint -- <ファイル>  # 文書を検査する
 ### Skill
 
 - Skillはすべて自分たちで書く。第三者のSkillを取り込まない。
-- SKILL.mdは1,500字程度までにする。補助のファイルは`references/style.md`だけにする。
-- 必ず守る決まりと手順はSKILL.mdに、文章の書き方は`references/style.md`に書く。同じ内容を両方に書かない。
+- SKILL.mdは1,500字程度までにする。補助のファイルは`references/`に置き、SKILL.mdから直接リンクする。
+- 書き方の決まりは、特定の文書の種類や形式だけに当てはまるものを`technical.md`か`formats.md`に、それ以外を`style.md`に書く。
+- 文書の種類（ADR、手順書など）ごとのファイルは、その種類だけの決まりがたまってから作る。
+- 必ず守る決まりと手順はSKILL.mdに、文章の書き方は`references/`に書く。同じ内容を2つ以上のファイルに書かない。
 - SKILL.mdの「必ず守ること」にある4つの決まりは、削ったり弱めたりしない。
 
 ### Skillの確認と見本
 
-- `style.md`を直したときは、関係する用途の文書を1回だけ作り、直したかった点を読んで確かめる。直っていないときだけ、もう1回作る。
+- `references/`のファイルを直したときは、関係する用途の文書を1回だけ作り、直したかった点を読んで確かめる。直っていないときだけ、もう1回作る。
 - 見本（`examples/`）は、タグを付けるときだけ作り直す。Skillのあり・なしで1回ずつ作る。
 - 採点役による採点は、指示があるときだけ行う。
 
