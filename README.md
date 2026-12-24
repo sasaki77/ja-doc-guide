@@ -214,3 +214,6 @@ npm install --prefix runtime --save-exact <パッケージ>@<バージョン>
 ## ライセンス
 
 MIT
+
+ただし、`examples/revise-docker/`のうち、Docker公式文書の日本語訳と、それを推敲した文書には、Apache License 2.0を適用する。
+出典は[見本の説明](examples/README.md#出典とライセンス)に示した。
