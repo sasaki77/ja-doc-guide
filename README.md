@@ -9,8 +9,8 @@ ADR、設計文書、手順書、READMEなどの技術文書には、専用の�
 - Skill `write-ja-doc`：執筆と推敲の手順をエージェントに示す
 - pre-commitフック`ja-doc-lint`：Markdownの文書をtextlintで検査する
 
-Skillは、Markdownの文書の仕上げに`ja-doc-lint`のフックを実行する。
-そのため、Skillを使うプロジェクトにはフックも設定しておく。
+Skillは、pre-commitやフックのない環境でも使える。
+両方がそろった環境では、SkillがMarkdownの文書の仕上げにフックを実行する。
 
 Skillを使わずに作った文書と、使って作った文書の見本を`examples/`に置いた。
 
@@ -29,6 +29,37 @@ ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 共同開発のプロジェクトでは、`skills/write-ja-doc`をプロジェクトの`.claude/skills/`に複製してコミットする。
 こうすると、全員が同じバージョンを使える。
 このリポジトリでSkillを更新したときは、複製し直す。
+
+### textlintを使うかどうかの選択
+
+Skillがtextlintを実行するかどうかは、プロジェクトごと、環境ごとに選べる。
+
+| 選び方 | 設定 |
+| --- | --- |
+| 使う | プロジェクトに`ja-doc-lint`のフックを設定し、環境にpre-commitを入れる |
+| プロジェクト全体で使わない | フックを設定しない |
+| 自分の環境でpre-commitを使わない | pre-commitを入れない |
+| pre-commitは使い、textlintだけ使わない | 環境変数`SKIP`に`ja-doc-lint`を指定する |
+
+使わない環境では、Skillは検査を省き、検査していないことを報告する。
+pre-commitやtextlintを自分で導入することはない。
+
+`SKIP`は、指定したフックを飛ばすための[pre-commitの環境変数](https://pre-commit.com/#temporarily-disabling-hooks)である。
+複数のフックを飛ばすときは、IDをコンマで区切る。
+
+Claude Codeでは、[設定ファイルの`env`](https://code.claude.com/docs/en/settings)に環境変数を書ける。
+自分のすべてのプロジェクトで使わないなら`~/.claude/settings.json`に、1つのプロジェクトだけなら`.claude/settings.local.json`に、次のように書く。
+
+```json
+{
+  "env": {
+    "SKIP": "ja-doc-lint"
+  }
+}
+```
+
+この設定は、Claude Codeが実行するコミットにも効く。
+自分でコミットするときもフックを飛ばすなら、シェルの設定ファイルに`export SKIP=ja-doc-lint`と書く。
 
 ## pre-commitフックの使い方
 
