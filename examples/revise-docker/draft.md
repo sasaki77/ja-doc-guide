@@ -2,7 +2,7 @@
 原文：Dockerドキュメント日本語化プロジェクト「Docker でのデータ管理」
 https://github.com/zembutsu/docs.docker.jp/blob/e54790ab3a36c4a8b34792f26a3eb74e0ac9d2a9/storage/index.rst
 Apache License 2.0（同じディレクトリのLICENSE）
-変更：reStructuredTextからMarkdownに変換し、コメントと目次、末尾の原文へのリンクを除いた。文章は変えていない。
+変更：reStructuredTextからMarkdownに変換し、コメントと目次、末尾の原文へのリンクを除いた。文章は変えていない。図は「（図は省略）」に置き換えた。
 -->
 
 # Docker でのデータ管理
@@ -25,7 +25,7 @@ Apache License 2.0（同じディレクトリのLICENSE）
 
 データが Docker ホスト上のどこに存在しているかを考えるには、ボリューム、バインド マウント、 `tmpfs` マウントの違いを図にすると簡単です。
 
-![マウント形式と、Docker ホスト上のどこにデータが存在するか](https://raw.githubusercontent.com/zembutsu/docs.docker.jp/e54790ab3a36c4a8b34792f26a3eb74e0ac9d2a9/storage/images/types-of-mounts.png)
+（図は省略）
 
 * **ボリューム（volume）** は、 「Docker によって管理されている」ホストファイルシステム上の一部に保管します（ Linux 上では `/var/lib/docker/volumes` ）。 Docker 以外のプロセスは、このファイルシステム上の一部を変更すべきではありません。ボリュームは Docker 内のデータを保持するために一番良い方法です。
 * **バインド マウント（bind mount）** は、ホストシステム上の「どこにでも」保管できます。これには重要なシステムファイルやディレクトリも含みます。Docekr ホスト上の Docker 以外のプロセスも、 Docker コンテナも、常にデータを変更できます。

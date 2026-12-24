@@ -2,7 +2,7 @@
 原文：Dockerドキュメント日本語化プロジェクト「Docker でのデータ管理」
 https://github.com/zembutsu/docs.docker.jp/blob/e54790ab3a36c4a8b34792f26a3eb74e0ac9d2a9/storage/index.rst
 Apache License 2.0（同じディレクトリのLICENSE）
-変更：Skillを使って、AIが構成も含めて推敲した。
+変更：Skillを使って、AIが構成も含めて推敲した。図は「（図は省略）」に置き換えた。
 -->
 
 # Dockerでデータを保存する方法の選び方
@@ -36,7 +36,7 @@ Apache License 2.0（同じディレクトリのLICENSE）
 違うのは、データがホストのどこにあるかです。
 次の図に、ボリューム、バインドマウント、`tmpfs`マウントの保存場所を示します。
 
-![ボリュームはホストのファイルシステムのうちDockerが管理する領域に、バインドマウントはホストのファイルシステムにある任意の場所に、tmpfsマウントはホストのメモリにデータを置く](https://raw.githubusercontent.com/zembutsu/docs.docker.jp/e54790ab3a36c4a8b34792f26a3eb74e0ac9d2a9/storage/images/types-of-mounts.png)
+（図は省略）
 
 ## ボリューム
 
