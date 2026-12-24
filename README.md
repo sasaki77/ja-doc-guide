@@ -9,51 +9,55 @@ ADR、設計文書、手順書、READMEなどの技術文書には、専用の�
 - Skill `write-ja-doc`：執筆と推敲の手順をエージェントに示す
 - pre-commitフック`ja-doc-lint`：Markdownの文書をtextlintで検査する
 
-## 構成
+Skillは、Markdownの文書の仕上げに`ja-doc-lint`のフックを実行する。
+そのため、Skillを使うプロジェクトにはフックも設定しておく。
 
-次の表に、主なファイルとディレクトリの内容を示す。
-他のプロジェクトから使うのは、`skills/`のSkillと、`.pre-commit-hooks.yaml`で定義したフックである。
+Skillを使わずに作った文書と、使って作った文書の見本を`examples/`に置いた。
 
-| パス | 内容 |
-| --- | --- |
-| `skills/write-ja-doc/SKILL.md` | Skillの本体 |
-| `skills/write-ja-doc/references/content.md` | 新しく書くときと、構成も直すときに使う、内容と構成の書き方 |
-| `skills/write-ja-doc/references/style.md` | どの文書にも使う、文と表記の書き方 |
-| `skills/write-ja-doc/references/technical.md` | 技術文書だけに使う書き方 |
-| `skills/write-ja-doc/references/formats.md` | Markdown、HTML、スライドの、形式ごとの書き方 |
-| `.pre-commit-hooks.yaml` | pre-commitフックの定義 |
-| `bin/ja-doc-lint.js` | 同梱の設定でtextlintを実行するスクリプト |
-| `config/textlintrc.json` | textlintの規則と設定 |
-| `rules/` | 自作したtextlintの規則 |
-| `config/prh.yml` | 表記と、漢字と仮名の使い分けを統一するための辞書 |
-| `runtime/` | textlintと規則のパッケージ。バージョンを`package-lock.json`で固定する |
-| `test/` | 見本の文書と、検出結果を確かめるテスト |
-| `examples/` | Skillの有無で作った文書を比べる見本 |
+## Skillの使い方
 
-## pre-commitフックを使う
+Claude Codeは、`~/.claude/skills/`か、プロジェクトの`.claude/skills/`にあるSkillを読む。
 
-各プロジェクトの`.pre-commit-config.yaml`に次のように書く。
-`rev`には、このリポジトリのタグかコミットのハッシュを書く。
-
-```yaml
-repos:
-  - repo: https://github.com/sasaki77/ja-doc-guide
-    rev: <タグかコミットのハッシュ>
-    hooks:
-      - id: ja-doc-lint
-```
-
-各プロジェクトにはNodeを入れなくてよい。
-pre-commitがNode 26.15.1を取得し、フック専用の環境に入れる。
-必要なものはPythonとpre-commitだけである。
+個人のプロジェクトでは、このリポジトリを手元に置き、Skillのディレクトリへのシンボリックリンクを`~/.claude/skills/`に作る。
+こうすると、すべてのプロジェクトで同じバージョンを使える。
+次のコマンドは、このリポジトリのルートで実行する。
 
 ```sh
-pip install pre-commit
-pre-commit install
+ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
 ```
 
-対象はMarkdownのファイルである。
+共同開発のプロジェクトでは、`skills/write-ja-doc`をプロジェクトの`.claude/skills/`に複製してコミットする。
+こうすると、全員が同じバージョンを使える。
+このリポジトリでSkillを更新したときは、複製し直す。
+
+## pre-commitフックの使い方
+
+### フックの設定
+
+フックを使うには、Pythonとpre-commitが必要である。
+Nodeは、pre-commitがNode 26.15.1を取得してフック専用の環境に入れるので、各プロジェクトに入れなくてよい。
+
+1. 各プロジェクトの`.pre-commit-config.yaml`に、フックの設定を書く。
+   `rev`には、このリポジトリのタグかコミットのハッシュを書く。
+
+   ```yaml
+   repos:
+     - repo: https://github.com/sasaki77/ja-doc-guide
+       rev: <タグかコミットのハッシュ>
+       hooks:
+         - id: ja-doc-lint
+   ```
+
+2. pre-commitを入れ、コミットのときにフックが動くようにする。
+
+   ```sh
+   pip install pre-commit
+   pre-commit install
+   ```
+
+フックは、Markdownのファイルを検査する。
 一部のファイルを除くときは、`exclude`を使う。
+次の例では、`CHANGELOG.md`を検査から除いている。
 
 ```yaml
       - id: ja-doc-lint
@@ -63,16 +67,16 @@ pre-commit install
 ### 初回の実行
 
 textlintと規則のパッケージは、フックを初めて実行したときに`npm ci`で入れる。
-このため、初回の実行ではnpmのレジストリへ接続できる必要がある。
+そのため、初回の実行ではnpmのレジストリへ接続できる必要がある。
 2回目からは、入れたパッケージを使う。
 
 pre-commitの通常の導入方法では、依存パッケージが使う別のパッケージのバージョンを固定できない。
 フックの実行時に`npm ci`で入れるのは、それらのバージョンも`runtime/package-lock.json`のとおりにそろえるためである。
 
-### CIで使う
+### CIでの実行
 
-GitHub Actionsでは、次のように実行する。
-pre-commitの環境をキャッシュすると、2回目からはNodeとパッケージの取得を省ける。
+次の例は、GitHub Actionsですべてのファイルを検査する設定である。
+pre-commitの環境をキャッシュしているので、2回目からはNodeとパッケージの取得を省ける。
 
 ```yaml
 jobs:
@@ -93,6 +97,8 @@ jobs:
 
 ## 検査の内容
 
+### 検査の規則
+
 次の表に、検査に使う規則と、それぞれが主に検出するものを示す。
 設定は`config/textlintrc.json`にある。
 
@@ -108,16 +114,23 @@ jobs:
 
 このほかにtextlint-filter-rule-commentsを使い、コメントで検査を除外できるようにしている。
 
+文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけerrorにする。
+ただし、次の場合は、文体が違っていても検出しない。
+
+- 本文と箇条書きの文体が違う場合。本文と箇条書きは別々に調べる。
+- 「保存する」のような文と、「です・ます」調の文が混ざっている場合
+
+### 指摘の種類
+
 指摘にはerrorとwarningの2種類がある。
 
-- errorがあると、コミットは止まる。
-- warningは表示するだけで、コミットは止めない。誤検出が多い規則と、文の長さや読点の数、短い節の小見出しのように目安として使う規則をwarningにしている。
+- error：コミットを止める。
+- warning：表示するだけで、コミットは止めない。
 
-文体は「である」調と「です・ます」調のどちらでもよく、混ざっているときだけerrorにする。
-本文と箇条書きは別々に調べるため、本文と箇条書きの文体が違っていても検出しない。
-「保存する」のような文と「です・ます」調の文が混ざっていても検出しない。
+warningにしているのは、誤検出が多い規則と、目安として使う規則である。
+目安として使う規則には、文の長さ、読点の数、短い節の小見出しがある。
 
-### 検査を除外する
+### 検査の除外
 
 引用や固有名詞など、直すべきでない箇所はコメントで除外できる。
 次の例では、製品名に含まれる感嘆符を検査から除外している。
@@ -131,57 +144,61 @@ jobs:
 Skillでは、エージェントがこのコメントを書くことを禁じている。
 除外するかどうかは人が判断する。
 
-## Skillを使う
+## Windowsでの動作と脆弱性の警告
 
-Claude Codeは、`~/.claude/skills/`か、プロジェクトの`.claude/skills/`にあるSkillを読む。
+Windowsでは動作を確かめていない。
 
-個人のプロジェクトでは、このリポジトリを手元に置き、Skillのディレクトリへのシンボリックリンクを作る。
-こうすると、すべてのプロジェクトで同じバージョンを使える。
-次のコマンドは、このリポジトリのルートで実行する。
+textlint 16.1.4は、依存するglobとminimatchについて、中程度の脆弱性の警告を受けている。
+どちらの脆弱性も、ファイル名のパターンを展開する処理に関するものである。
+pre-commitは、パターンではなくファイル名をそのまま渡す。
+
+## このリポジトリの開発
+
+### 開発の準備とコマンド
+
+開発にはNode 22.12以上が必要である。
+次のコマンドは、依存パッケージの準備、テスト、文書の検査に使う。
+どれも、このリポジトリのルートで実行する。
 
 ```sh
-ln -s "$PWD/skills/write-ja-doc" ~/.claude/skills/write-ja-doc
+npm run setup              # runtime/に依存パッケージを入れる
+npm test                   # 見本の文書で検出結果を確かめる
+npm run lint -- README.md  # 文書を検査する
 ```
 
-共同開発のプロジェクトでは、`skills/write-ja-doc`をプロジェクトの`.claude/skills/`に複製してコミットする。
-こうすると、全員が同じバージョンを使える。
-このリポジトリでSkillを更新したときは、複製し直す。
-
-SkillはMarkdownの文書の仕上げに、`ja-doc-lint`のフックを実行する。
-Skillを使うプロジェクトには、フックも設定しておく。
-
-Skillを使わずに作った文書と、使って作った文書の見本を`examples/`に置いた。
-
-## 規則を追加する、調整する
+### 規則の追加と調整
 
 1. `config/textlintrc.json`か`config/prh.yml`を変更する。
    置き換える規則は`prh.yml`に、指摘だけする規則は`textlintrc.json`の`@textlint-rule/pattern`に書く。
 2. `test/fixtures/`の見本の文書と、`test/lint.test.js`の期待する結果を更新する。
 3. `npm test`を実行する。
 
-規則のパッケージを追加するときやバージョンを上げるときは、`runtime/`でnpmを実行する。
+規則のパッケージを追加するときや、バージョンを上げるときは、このリポジトリのルートで次のコマンドを実行する。
 
 ```sh
 npm install --prefix runtime --save-exact <パッケージ>@<バージョン>
 ```
 
-## 開発
+### ファイルの構成
 
-このリポジトリの開発にはNode 22.12以上が必要である。
-次のコマンドで、準備とテストをし、文書を検査する。
+次の表に、主なファイルとディレクトリの内容を示す。
+他のプロジェクトから使うのは、`skills/`のSkillと、`.pre-commit-hooks.yaml`で定義したフックである。
 
-```sh
-npm run setup   # runtime/に依存パッケージを入れる
-npm test        # 見本の文書で検出結果を確かめる
-npm run lint -- README.md
-```
-
-## 制約
-
-- Windowsでは動作を確かめていない。
-- textlint 16.1.4は、依存するglobとminimatchについて中程度の脆弱性の警告を受けている。
-  どちらもファイル名のパターンを展開する処理に関するものである。
-  pre-commitは、パターンではなくファイル名をそのまま渡す。
+| パス | 内容 |
+| --- | --- |
+| `skills/write-ja-doc/SKILL.md` | Skillの本体 |
+| `skills/write-ja-doc/references/content.md` | 新しく書くときと、構成も直すときに使う、内容と構成の書き方 |
+| `skills/write-ja-doc/references/style.md` | どの文書にも使う、文と表記の書き方 |
+| `skills/write-ja-doc/references/technical.md` | 技術文書だけに使う書き方 |
+| `skills/write-ja-doc/references/formats.md` | Markdown、HTML、スライドの、形式ごとの書き方 |
+| `.pre-commit-hooks.yaml` | pre-commitフックの定義 |
+| `bin/ja-doc-lint.js` | 同梱の設定でtextlintを実行するスクリプト |
+| `config/textlintrc.json` | textlintの規則と設定 |
+| `rules/` | 自作したtextlintの規則 |
+| `config/prh.yml` | 表記と、漢字と仮名の使い分けを統一するための辞書 |
+| `runtime/` | textlintと規則のパッケージ。バージョンを`package-lock.json`で固定する |
+| `test/` | 見本の文書と、検出結果を確かめるテスト |
+| `examples/` | Skillの有無で作った文書を比べる見本 |
 
 ## 参考にした資料
 
