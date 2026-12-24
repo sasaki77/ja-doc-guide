@@ -190,8 +190,8 @@ npm run lint -- README.md
 - 本多勝一『新装版 日本語の作文技術』（講談社）
 - 藤沢晃治『「分かりやすい表現」の技術』（講談社ブルーバックス）
 - 石黒圭『文章は接続詞で決まる』（光文社新書）
-- 文化審議会[「公用文作成の考え方（建議）」](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf)（2022年1月7日）と、付属の解説
-- 内閣訓令第1号[「公用文における漢字使用等について」](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/sanko/koyobun/pdf/kunrei.pdf)（2010年11月30日）
+- 文化審議会[「公用文作成の考え方（建議）」](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/93657201.html)（2022年1月7日）と、付属の解説
+- 内閣訓令第1号[「公用文における漢字使用等について」](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/sanko/koyobun/index.html)（2010年11月30日）
 - [yomiyasu](https://github.com/nanaism/yomiyasu)
 
 ## ライセンス
