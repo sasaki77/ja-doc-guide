@@ -1,7 +1,8 @@
 # ja-doc-guide
 
-日本語の技術文書をAIエージェントに書かせるための共通リポジトリである。
-ADRや設計文書を主な対象とし、手順書やREADMEなどの技術文書全般にも使える。
+日本語の文書をAIエージェントに書かせるための共通リポジトリである。
+報告書、お知らせ、スライドなど、文書の種類を問わずに使える。
+ADR、設計文書、手順書、READMEなどの技術文書には、専用の書き方も用意している。
 
 次の2つを提供する。
 
@@ -18,7 +19,7 @@ ADRや設計文書を主な対象とし、手順書やREADMEなどの技術文�
 | `skills/write-ja-doc/SKILL.md` | Skillの本体 |
 | `skills/write-ja-doc/references/content.md` | 新しく書くときと、構成も直すときに使う、内容と構成の書き方 |
 | `skills/write-ja-doc/references/style.md` | どの文書にも使う、文と表記の書き方 |
-| `skills/write-ja-doc/references/technical.md` | 技術文書の書き方 |
+| `skills/write-ja-doc/references/technical.md` | 技術文書だけに使う書き方 |
 | `skills/write-ja-doc/references/formats.md` | Markdown、HTML、スライドの、形式ごとの書き方 |
 | `.pre-commit-hooks.yaml` | pre-commitフックの定義 |
 | `bin/ja-doc-lint.js` | 同梱の設定でtextlintを実行するスクリプト |
@@ -181,6 +182,13 @@ npm run lint -- README.md
 - textlint 16.1.4は、依存するglobとminimatchについて中程度の脆弱性の警告を受けている。
   どちらもファイル名のパターンを展開する処理に関するものである。
   pre-commitは、パターンではなくファイル名をそのまま渡す。
+
+## 参考にした資料
+
+文章の書き方と`config/prh.yml`の辞書の一部は、次の資料を参考にした。
+
+- 文化審議会[「公用文作成の考え方（建議）」](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf)（2022年1月7日）と、付属の解説
+- 内閣訓令第1号[「公用文における漢字使用等について」](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/sanko/koyobun/pdf/kunrei.pdf)（2010年11月30日）
 
 ## ライセンス
 
