@@ -8,4 +8,4 @@ repos:
         language: system
         types: [markdown]
         # 問題を含む見本の文書と、エージェントが出力したままの見本は検査しない
-        exclude: ^(test/fixtures/|examples/(new-doc|revise)/)
+        exclude: ^(test/fixtures/|examples/(new-doc|new-doc-long|revise)/)
